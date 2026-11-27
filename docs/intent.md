@@ -25,11 +25,21 @@ From any contact or deal you can log an activity (a note, call or email) and giv
 - **Organization**: a company we do business with. Name, website, industry and notes. An organization has many contacts and many deals.
 - **Contact**: a person we deal with. Name, email, phone, job title, the organization they belong to, and a status (lead, qualified or customer). A lead is a contact with the lead status, so there's no separate list of leads.
 - **Deal**: a potential sale. Name, the organization and the main contact it is with, its stage (New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars, its probability of close, and its expected or actual close date. Each stage has a usual probability of close, and a deal takes its new stage's probability when it moves; a probability set by hand is kept until the stage changes.
-- **Activity**: something that happened, or needs to happen, with a contact or deal. Type (note, call or email), the contact or deal it relates to, a description and when it happened, and optionally a follow-up date and whether it's done.
+- **Activity**: something that happened, or needs to happen, with a contact or deal. Type (note, call or email), the contact, the deal or both that it relates to, a description and when it happened, and optionally a follow-up date and whether it's done. An activity linked to both shows in both timelines.
+
+### Rules for the data
+
+- **Usual probability of close by stage**: New 10%, Qualified 25%, Proposal 50%, Negotiation 75%, Won 100%, Lost 0%.
+- **Closing a deal**: when a deal moves to Won or Lost, its close date becomes today, as the actual close date. It can still be edited by hand. Revenue won by month uses this date.
+- **Required fields**: an organization needs a name; a contact needs a name; a deal needs a name, an organization, a stage and a value; an activity needs a type, a description, a date, and a contact or a deal (or both). Everything else is optional.
+- **Deleting an organization**: its contacts stay, with no organization. Its deals are deleted, along with activities linked only to those deals.
+- **Deleting a contact**: deals where they were the main contact stay, with no main contact. Activities linked only to that contact are deleted; activities also linked to a deal stay on the deal.
+- **Deleting a deal**: activities linked only to that deal are deleted; activities also linked to a contact stay on the contact.
+- The delete confirmation says which of these will happen, with counts.
 
 ### Sample data
 
-Accountable comes with realistic sample data, so every screen looks alive the first time it starts: organizations across several industries, contacts at every status, deals at every stage (including deals won and lost over the past months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue.
+Accountable comes with realistic sample data, so every screen looks alive the first time it starts: about 12 organizations, 40 contacts, 30 deals and 80 activities. That means organizations across several industries, contacts at every status, deals at every stage (including deals won and lost over the past 12 months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue.
 
 ### Look and feel
 
@@ -46,6 +56,7 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 - It runs locally with one documented command that works on Mac, Linux and Windows, and needs no internet connection to use.
 - Every change is kept: it's still there after a browser refresh, and every time the app starts it shows every change made before.
 - One documented command resets the data to the sample data, to start again from scratch.
+- No deadline: the success criteria below define done.
 - Not in the MVP: sign-in, user accounts or several users; a dark mode or a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data.
 
 ## Success criteria
