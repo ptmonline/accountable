@@ -201,7 +201,7 @@ The sample data is fixed in code rather than random, so it's the same every time
 - The backend keeps the data in a SQLite file, `data/accountable.db` (git-ignored).
 - Every change is saved by the time the request returns, so it survives a refresh and a restart.
 - `npm run dev` starts the backend (port 8000) and the frontend (port 5173) together, and prints the address to open.
-- `npm run seed` deletes the data and refills it with the sample data.
+- `npm run seed` empties the tables and refills them with the sample data, in place, so it works while the app is running.
 - `npm test` runs the frontend unit tests, the backend unit tests and the end-to-end tests against a database of their own (`data/test.db`), and fails if any fail.
 - All of them work on Mac, Linux and Windows, with no internet connection once the dependencies are installed.
 
@@ -262,8 +262,7 @@ The endpoints:
   - validation
 - **Frontend (Vitest):**
   - money and date formatting
-  - late
-  - expected revenue sums
+  - expected revenue sums (whether a deal is late comes from the backend)
   - table search and sort
   - form validation
 - **End to end (Playwright with Chrome):** one test per success criterion in the intent:
