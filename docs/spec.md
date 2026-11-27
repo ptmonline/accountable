@@ -135,7 +135,7 @@ All records load into the table at once, and searching and sorting happen in the
 ### Pipeline
 
 - Six columns in stage order: New, Qualified, Proposal, Negotiation, Won, Lost.
-- A card shows the deal's name, organization, value, probability and close date. A late card has the same "Late" badge, and its close date in bold.
+- A card shows the deal's name, organization, value, probability and close date. A late card turns black, with a "Late" badge (black text on yellow, with a clock icon) and its close date in bold.
 - Clicking a card opens the deal's page.
 - **Drag between columns:** the deal changes stage and takes that stage's probability. Moving to Won or Lost sets the close date to today. A stage-change entry is written.
 - **Drag within a column:** the card moves to where it was dropped. It can be dropped anywhere, including above or below other cards, and it stays there after a refresh.
@@ -150,12 +150,13 @@ All records load into the table at once, and searching and sorting happen in the
 
 From top to bottom:
 
-1. **Headline figures**, four tiles:
+1. **Headline figures:**
+   - revenue won over the past 12 months (US$), the largest figure on the page
+   - revenue won this month (US$), with the change from last month
    - open pipeline value (US$) with the open deal count
    - expected revenue of open deals (US$)
-   - revenue won this month (US$), with the change from last month
    - win rate over the past 12 months: won ÷ (won + lost), by count
-2. **Revenue won by month:** a line chart of revenue won per month for the past 12 months, by close date.
+2. **Revenue won by month:** a line chart of revenue won per month for the past 12 months, by close date. It sits with the first two figures, as one panel.
 3. **Deals won by month:** a bar chart of the number of deals won per month for the past 12 months.
 4. **Sales funnel:** one horizontal band per open stage plus Won, in stage order, sized by the total value in that stage. Each band shows its stage, deal count and value. Lost isn't part of the funnel.
 5. **Pipeline by stage:** a stacked bar of the open pipeline's value by stage, with expected revenue beside it.
@@ -282,7 +283,22 @@ The endpoints:
 
 ### Principles
 
-Calm, dense and precise, like a well-made financial tool. Content sits on white panels on a warm off-white page, with a black sidebar. Black and white do most of the work, and yellow is the one accent: it marks the main action, the current page, the stages and the charts, so it draws the eye where it's used. There are no gradients.
+Bold and confident, with the numbers that matter in front. Content sits on white panels on a warm off-white page, with a black sidebar. A large black panel opens the dashboard with the revenue story in yellow, and solid yellow marks what needs doing now. Elsewhere black and white do the work, and yellow marks the main action, the stages and the charts. There are no gradients.
+
+### Chosen mockup
+
+**Mockup B, Signal** (`docs/mockups/mockup-b-signal.html`, screenshot beside it), chosen on 27 November 2026 over A (Ledger) and C (Paper). The build follows its layout and look, as described in "Layout" and "Screens", with these differences from the mockup:
+
+- **No name in the greeting.** The MVP has no accounts, so the dashboard's title is "Good morning", "Good afternoon" or "Good evening" by the time of day, with no name, and the sidebar has no user chip.
+- **The pipeline-by-stage legend keeps each stage's expected revenue,** which the mockup hid, as the requirements ask.
+- **The mockup's data is made up.** The real figures come from the sample data.
+
+What B brings, compared with the other two:
+
+- Revenue won is the headline, large and in yellow on black, so how sales are going reads at a glance.
+- Follow-ups sit in a solid yellow panel, so the day's to-dos are hard to miss.
+- Pipeline column headers are filled with their stage color, so the board reads left to right from pale to strong.
+- Late deals turn into black cards, which stand out on the board without any red.
 
 ### Typography
 
@@ -331,11 +347,11 @@ Stages, from New to Lost: `yellow-100`, `yellow-200`, `yellow-300`, `yellow-400`
 Contact statuses: lead on `yellow-100`, qualified on `yellow-300`, both with black text, and customer in black with white text.
 
 Charts:
-- **Revenue won by month (line):** a 2px black line with black points, over a flat `yellow-200` area.
-- **Deals won by month (bars):** `yellow-300` bars with black value labels above them, and the current month in black.
+- **Revenue won by month (line):** in the black panel, a 3px `yellow-300` line with `yellow-300` points ringed in black, over a flat `yellow-300` area at 14% opacity. The current month's point is larger and labelled with its value. Grid lines are white at 10%, and axis labels `grey-400`.
+- **Deals won by month (bars):** black bars with black value labels above them, and the current month in `yellow-300`. Every bar has its count above it, so the yellow bar needs no contrast against white to be read.
 - **Funnel and pipeline by stage:** the stage fills, each segment labelled in black (white on Won), with 2px white gaps between segments so neighbouring yellows stay apart.
 - **Two series compared:** black and `yellow-300`.
-- **Grid lines** are `grey-400` at 40%, and axis labels `ink-muted`.
+- **Grid lines** on white are `grey-400` at 40%, and axis labels `ink-muted`.
 
 ### Shapes and spacing
 
@@ -349,17 +365,19 @@ Charts:
 
 - A fixed left sidebar, 232px wide, in black:
   - the Accountable wordmark in white, with a short tagline in Instrument Serif beneath it
-  - links to the five sections with icons, in white, the current one on a `yellow-300` fill with black text
+  - links to the five sections with icons, in white, the current one in `yellow-300` text on a `yellow-300` tint at 16%
 - The main area: a page header with the title and the page's main action on the right, then the page's content.
 - Designed for widths from 1280px to 1920px. Below 1280px, it still works, with the content scrolling sideways where needed.
 
 ### Screens
 
 - **Dashboard:**
-  - four figure tiles across the top
-  - then a two-column grid: the revenue line chart (wide) beside the deals-won bar chart
-  - the funnel beside the pipeline-by-stage bar
-  - then follow-ups beside recent activity
+  - a header with the greeting, and under it today's date and how many follow-ups are overdue, such as "Friday 27 November 2026 · 3 follow-ups overdue"
+  - a black panel, 16px radius, across the full width:
+    - on the left, "Revenue won, past 12 months" in Instrument Serif, the total in 52px `yellow-300` JetBrains Mono, this month's revenue and its change below, and the line chart
+    - on the right, three stacked figure blocks: open pipeline on `yellow-300` with black text, then expected revenue and win rate on `ink-soft` with white figures and `grey-400` labels
+  - then three panels in a row: deals won by month, the sales funnel, and the open pipeline by stage
+  - then follow-ups, in a `yellow-300` panel with white "Coming up" badges and black "Overdue" badges, beside recent activity in a white panel
 - **Tables:** a toolbar with the search box on the left and the Add button on the right, and on Contacts the status chips. Then the table in a white panel, with:
   - sticky column headings
   - a `yellow-50` tint on hover
@@ -372,9 +390,11 @@ Charts:
   - the description, when it happened, and the linked record
   - follow-ups show their date as a badge: black with yellow text and "Overdue" when overdue, `yellow-100` with black text when coming up, and `grey-200`, struck through, when done
 - **Pipeline:**
-  - a header strip with the open deals' count, total value and expected revenue
-  - six columns that scroll sideways if needed, each a pale panel with a 4px bar in the stage's fill at the top, its name, count, total and expected revenue
-  - white cards that lift with a shadow while dragged, and a drop placeholder where the card will land
+  - a black header strip with the open deals' count, total value and expected revenue, the figures in `yellow-300`
+  - six columns that scroll sideways if needed. Each column's header is a 12px-radius block filled with its stage color (Won in black with white text), with its name, count, total and expected revenue. The cards sit below it on the page background, with no panel behind them.
+  - white cards, 12px radius. A late card is black with white text, `grey-200` details and a `yellow-300` "Late" badge with black text.
+  - cards lift with a shadow while dragged, and a drop placeholder shows where the card will land
+  - "Add deal" at the foot of each open column, as a white button
 - **Forms:**
   - a side panel from the right, 480px wide, with labelled fields
   - required fields marked
