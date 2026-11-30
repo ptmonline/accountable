@@ -40,3 +40,15 @@ test("a new contact is a lead unless another status is chosen", async () => {
     status: "customer",
   });
 });
+
+test("moving a contact to another organization warns that they leave its deals", async () => {
+  mockApi({ "/organizations": ORGS });
+  const user = userEvent.setup();
+  const contact = { ...CONTACTS[0], organization_id: 1 };
+  renderWithProviders(<ContactForm contact={contact} onDone={() => {}} onCancel={() => {}} />);
+  const hint = "They'll stop being the main contact on deals at other organizations.";
+  const org = await screen.findByLabelText("Organization");
+  expect(screen.queryByText(hint)).not.toBeInTheDocument();
+  await user.selectOptions(org, "Contoso");
+  expect(screen.getByText(hint)).toBeInTheDocument();
+});

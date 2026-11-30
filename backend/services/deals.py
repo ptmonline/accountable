@@ -7,7 +7,7 @@ from sqlalchemy import Connection, Select, insert, select, update
 from backend import clock
 from backend.db import contacts, deals, organizations
 from backend.errors import FieldError, NotFound
-from backend.rules import USUAL_PROBABILITY, expected_revenue, is_late
+from backend.rules import CLOSED_STAGES, USUAL_PROBABILITY, expected_revenue, is_late
 from backend.services import positions
 from backend.services.stages import apply_stage_change
 
@@ -70,12 +70,18 @@ def _check_main_contact(conn: Connection, contact_id: int | None, organization_i
 
 
 def create_deal(conn: Connection, data: dict[str, Any]) -> dict[str, Any]:
-    """A new deal goes to the bottom of its column and writes no stage-change entry."""
+    """A new deal goes to the bottom of its column and writes no stage-change entry.
+
+    A deal created as Won or Lost with no close date closes today, as a move to those stages
+    would, so the dashboard counts it.
+    """
     _check_organization(conn, data["organization_id"])
     _check_main_contact(conn, data.get("main_contact_id"), data["organization_id"])
     values = dict(data)
     if values.get("probability") is None:
         values["probability"] = USUAL_PROBABILITY[values["stage"]]
+    if values["stage"] in CLOSED_STAGES and values.get("close_date") is None:
+        values["close_date"] = clock.today()
     stamp = clock.now()
     values.update(position=positions.bottom_position(conn, values["stage"]), created_at=stamp, updated_at=stamp)
     new_id = conn.execute(insert(deals).values(**values)).inserted_primary_key[0]

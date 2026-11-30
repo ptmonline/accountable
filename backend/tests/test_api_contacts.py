@@ -66,3 +66,32 @@ def test_delete_impact_and_delete(client):
     assert client.get(f"/api/deals/{deal['id']}").json()["main_contact_id"] is None
     timeline = client.get(f"/api/deals/{deal['id']}/timeline").json()
     assert [(i["description"], i["contact_id"]) for i in timeline] == [("both", None)]
+
+
+def test_moving_a_contact_clears_them_as_main_contact_on_other_organizations_deals(client):
+    """Decision 6 holds when the contact moves, not only when the deal does."""
+    northwind = client.post("/api/organizations", json={"name": "Northwind"}).json()
+    contoso = client.post("/api/organizations", json={"name": "Contoso"}).json()
+    ada = client.post("/api/contacts", json={"name": "Ada", "organization_id": northwind["id"]}).json()
+    deal = client.post(
+        "/api/deals",
+        json={"name": "D1", "organization_id": northwind["id"], "stage": "New", "value": 5, "main_contact_id": ada["id"]},
+    ).json()
+
+    # Saving the contact without moving them keeps them on the deal.
+    client.patch(f"/api/contacts/{ada['id']}", json={"organization_id": northwind["id"], "phone": "1"})
+    assert client.get(f"/api/deals/{deal['id']}").json()["main_contact_id"] == ada["id"]
+
+    client.patch(f"/api/contacts/{ada['id']}", json={"organization_id": contoso["id"]})
+    assert client.get(f"/api/deals/{deal['id']}").json()["main_contact_id"] is None
+    assert client.get(f"/api/contacts/{ada['id']}").json()["deals"] == []
+
+
+def test_leaving_every_organization_clears_them_as_main_contact(client):
+    org = client.post("/api/organizations", json={"name": "Northwind"}).json()
+    ada = client.post("/api/contacts", json={"name": "Ada", "organization_id": org["id"]}).json()
+    deal = client.post(
+        "/api/deals", json={"name": "D1", "organization_id": org["id"], "stage": "New", "value": 5, "main_contact_id": ada["id"]}
+    ).json()
+    client.patch(f"/api/contacts/{ada['id']}", json={"organization_id": None})
+    assert client.get(f"/api/deals/{deal['id']}").json()["main_contact_id"] is None

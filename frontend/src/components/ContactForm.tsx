@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { useCreateContact, useOrganizations, useUpdateContact } from "../api/hooks";
 import type { Contact, ContactStatus } from "../api/types";
@@ -44,6 +44,7 @@ function ContactFormInner({
     register,
     handleSubmit,
     setError,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<Values>({
     resolver: zodResolver(contactSchema),
@@ -56,6 +57,11 @@ function ContactFormInner({
       status: contact?.status ?? status,
     },
   });
+
+  // Decision 6: moving a contact takes them off deals at their old organization as main contact.
+  const organizationValue = useWatch({ control, name: "organization_id" });
+  const movesOrganization =
+    contact?.organization_id != null && organizationValue !== String(contact.organization_id);
 
   const onSubmit = async (values: Values) => {
     const body = {
@@ -89,7 +95,12 @@ function ContactFormInner({
       <Field id="contact-job" label="Job title">
         <input id="contact-job" className="input" {...register("job_title")} />
       </Field>
-      <Field id="contact-org" label="Organization" error={errors.organization_id?.message}>
+      <Field
+        id="contact-org"
+        label="Organization"
+        error={errors.organization_id?.message}
+        hint={movesOrganization ? "They'll stop being the main contact on deals at other organizations." : undefined}
+      >
         <select id="contact-org" className="input" {...register("organization_id")}>
           <option value="">No organization</option>
           {organizations.map((o) => (

@@ -124,3 +124,19 @@ def test_delete_impact_and_delete(client):
     assert client.delete(f"/api/deals/{deal['id']}").status_code == 204
     assert client.get(f"/api/deals/{deal['id']}").json() == {"errors": [{"field": None, "message": "Deal not found"}]}
     assert [i["description"] for i in client.get(f"/api/contacts/{ada['id']}/timeline").json()] == ["both"]
+
+
+def test_a_deal_created_won_or_lost_without_a_date_closes_today_and_counts_on_the_dashboard(client):
+    org = _org(client)
+    before = client.get("/api/dashboard").json()["headline"]
+    won = _deal(client, org["id"], stage="Won", value=50_000)
+    lost = _deal(client, org["id"], stage="Lost")
+    dated = _deal(client, org["id"], stage="Won", close_date="2026-10-02")
+    open_deal = _deal(client, org["id"], stage="Proposal")
+    assert won["close_date"] == TODAY.isoformat() and won["probability"] == 100
+    assert lost["close_date"] == TODAY.isoformat()
+    assert dated["close_date"] == "2026-10-02"
+    assert open_deal["close_date"] is None
+    after = client.get("/api/dashboard").json()["headline"]
+    assert after["revenue_this_month"] == before["revenue_this_month"] + 50_000
+    assert after["lost_12m"] == before["lost_12m"] + 1

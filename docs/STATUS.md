@@ -24,8 +24,8 @@ Needs Node 24 or later (`.nvmrc` says 26) and [uv](https://docs.astral.sh/uv/). 
 
 ## Tests
 
-- **Backend (pytest, `backend/tests/`):** 79 tests for the stage rules, positions (including 60 drops into one gap), every delete rule, timelines, every endpoint's success and error cases, every dashboard figure against known data, the sample data and persistence.
-- **Frontend (Vitest, beside the code):** 57 tests for formatting, stages, the greeting, the table, the deal, contact and activity forms, the delete dialog, the board's moves and totals, follow-ups, the timeline and the dashboard pieces.
+- **Backend (pytest, `backend/tests/`):** 82 tests for the stage rules, positions (including 60 drops into one gap), every delete rule, timelines, every endpoint's success and error cases, every dashboard figure against known data, the sample data and persistence.
+- **Frontend (Vitest, beside the code):** 58 tests for formatting, stages, the greeting, the table, the deal, contact and activity forms, the delete dialog, the board's moves and totals, follow-ups, the timeline and the dashboard pieces.
 - **End to end (Playwright with Chrome, `e2e/`):** 37 tests, one spec per success criterion. Every test fails on a console error or a request to another host. Axe finds no contrast failures on any page, form or dialog. `look.spec.ts` saves screenshots of the dashboard and pipeline to `test-results/screenshots/` for comparison with mockup B.
 
 The dashboard and pipeline were compared with mockup B, and the app was walked through in Chrome: every section, adding, editing and deleting each record, logging and editing activities, dragging cards with the mouse and the keyboard, and marking follow-ups done. The console stayed clean.
@@ -41,6 +41,16 @@ The dashboard and pipeline were compared with mockup B, and the app was walked t
 - **Vite 8 refuses a second dev server** for the same project, so the end-to-end frontend runs with `--bypass-lock`.
 - **The pipeline's drop target** is the column under the pointer, including the empty space below its cards. Without that, a card dropped below the last card could land in a neighbouring column.
 - **Keyboard dragging:** space picks up a card, each arrow press moves it to the next drop target (the first press right sometimes stays in the card's own column), and space drops it. Enter opens the deal.
+
+## Review of the MVP branch (30 November 2026)
+
+The `mvp` branch was reviewed against `main` with `docs/REVIEW.md` (style nits left out). Every finding is fixed:
+
+| Finding | Severity | Fix |
+|---|---|---|
+| A deal created as Won or Lost with no close date kept no close date, so the dashboard left it out of revenue won, the win rate, the charts and the funnel (criterion 6). | Important | A new deal in Won or Lost with no close date now closes today, as a move to those stages does (`backend/services/deals.py`). Test in `test_api_deals.py`. |
+| Moving a contact to another organization (or to none) left them as main contact on deals at their old organization, breaking decision 6. Editing such a deal later silently cleared the main contact. | Important | Moving a contact now clears them as main contact on deals at any other organization (`backend/services/contacts.py`), and the contact form says so when the organization changes. Tests in `test_api_contacts.py` and `ContactForm.test.tsx`. |
+| `.mcp.json` ran `@playwright/mcp@latest`, so whatever was published last would run. | Nit | Pinned to `@playwright/mcp@0.0.86`. |
 
 ## Known limits
 

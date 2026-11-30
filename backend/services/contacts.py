@@ -59,6 +59,12 @@ def update_contact(conn: Connection, contact_id: int, changes: dict[str, Any]) -
         raise NotFound("Contact not found")
     if "organization_id" in changes:
         _check_organization(conn, changes["organization_id"])
+        # Decision 6: a main contact must work at the deal's organization, so a contact who
+        # moves stops being the main contact on deals at any other organization.
+        at_other_organization = deals.c.main_contact_id == contact_id
+        if changes["organization_id"] is not None:
+            at_other_organization &= deals.c.organization_id != changes["organization_id"]
+        conn.execute(update(deals).where(at_other_organization).values(main_contact_id=None, updated_at=clock.now()))
     if changes:
         conn.execute(update(contacts).where(contacts.c.id == contact_id).values(**changes, updated_at=clock.now()))
     return get_contact(conn, contact_id, with_links=False)
