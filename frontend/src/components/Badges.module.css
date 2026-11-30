@@ -1,0 +1,31 @@
+.late {
+  background: var(--ink);
+  color: var(--yellow-300);
+}
+
+/* On a black (late) card the badge flips to yellow with black text. */
+.lateOnDark {
+  background: var(--yellow-300);
+  color: var(--ink);
+}
+
+.overdue {
+  background: var(--ink);
+  color: var(--yellow-300);
+}
+
+.comingUp {
+  background: var(--yellow-100);
+  color: var(--ink);
+}
+
+.done {
+  background: var(--grey-200);
+  color: var(--ink);
+  text-decoration: line-through;
+}
+
+.later {
+  background: var(--grey-100);
+  color: var(--ink);
+}

@@ -1,0 +1,26 @@
+{
+  "name": "accountable",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Accountable: a sales CRM for one person, running locally",
+  "workspaces": [
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names api,web --prefix-colors yellow,cyan \"node scripts/run-backend.mjs --reload\" \"npm run dev --workspace frontend\"",
+    "seed": "uv run python -m backend.seed",
+    "test": "node scripts/run-tests.mjs",
+    "test:frontend": "npm run test --workspace frontend",
+    "test:backend": "uv run pytest",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.50.0",
+    "concurrently": "^9.1.0"
+  }
+}

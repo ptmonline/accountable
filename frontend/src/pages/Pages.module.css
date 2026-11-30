@@ -1,0 +1,162 @@
+/* Shared layout for the table pages and the record pages. */
+.chips {
+  display: flex;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--control-height);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  font-weight: 500;
+}
+
+.chip:hover {
+  background: var(--yellow-50);
+}
+
+.chipOn,
+.chipOn:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.chipOn .chipCount {
+  background: var(--yellow-300);
+  color: var(--ink);
+}
+
+.chipCount {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-badge);
+  background: var(--grey-100);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.nameCell {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nameCell:hover {
+  text-decoration: underline;
+}
+
+.lateDate {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 8px;
+  font-weight: 700;
+}
+
+/* Record pages: details on the left (a third), linked records and the timeline on the right. */
+.recordGrid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) 2fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.details dt {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.details dd {
+  overflow-wrap: anywhere;
+}
+
+.notes {
+  white-space: pre-wrap;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.linked {
+  display: flex;
+  flex-direction: column;
+}
+
+.linkedRow {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.linkedRow + .linkedRow {
+  border-top: 1px solid var(--line);
+}
+
+.linkedRow:hover {
+  background: var(--yellow-50);
+}
+
+.linkedName {
+  font-weight: 600;
+}
+
+.linkedSub {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.figure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.stagePicker {
+  max-width: 220px;
+}

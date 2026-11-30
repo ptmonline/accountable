@@ -1,0 +1,51 @@
+/* Accountable's design tokens (docs/spec.md, "Colors", decision 2: black, white and yellow). */
+:root {
+  /* Surfaces and ink */
+  --page: #f4f4f2;
+  --panel: #ffffff;
+  --ink: #0a0a0a;
+  --ink-soft: #262626;
+  --ink-muted: #5e5e5e;
+  --line: rgba(10, 10, 10, 0.1);
+
+  /* Greys: grey-400 is never used for text on white */
+  --grey-400: #a3a3a3;
+  --grey-200: #d4d4d4;
+  --grey-100: #e8e8e8;
+
+  /* Yellows: fills behind black text, or marks on black. Never text on white. */
+  --yellow-50: #fff8db;
+  --yellow-100: #ffefa8;
+  --yellow-200: #ffe066;
+  --yellow-300: #ffd21f;
+  --yellow-400: #f5b800;
+  --yellow-600: #a67a00;
+  --yellow-700: #8a6400;
+
+  /* Stages, from New to Lost (decision 3) */
+  --stage-new: var(--yellow-100);
+  --stage-qualified: var(--yellow-200);
+  --stage-proposal: var(--yellow-300);
+  --stage-negotiation: var(--yellow-400);
+  --stage-won: var(--ink);
+  --stage-lost: var(--grey-200);
+
+  /* Type */
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Shapes and spacing: an 8px grid */
+  --radius-panel: 12px;
+  --radius-hero: 16px;
+  --radius-control: 8px;
+  --radius-badge: 6px;
+  --control-height: 36px;
+  --shadow: 0 1px 2px rgba(10, 10, 10, 0.06);
+  --shadow-lift: 0 14px 30px rgba(10, 10, 10, 0.18);
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --sidebar-width: 232px;
+}

@@ -1,0 +1,381 @@
+.hero {
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius-hero);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  margin-bottom: 16px;
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--grey-200);
+}
+
+.big {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 52px;
+  font-weight: 500;
+  color: var(--yellow-300);
+  letter-spacing: -0.03em;
+  margin-top: 6px;
+  line-height: 1.15;
+}
+
+.thisMonth {
+  color: var(--grey-200);
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.thisMonth .mono {
+  color: #fff;
+}
+
+.change {
+  color: var(--yellow-300);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.lineChart {
+  margin-top: 16px;
+  height: 200px;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat {
+  flex: 1;
+  background: var(--ink-soft);
+  border-radius: var(--radius-panel);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--grey-400);
+  font-weight: 500;
+}
+
+.stat .value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  margin-top: 6px;
+}
+
+.stat .note {
+  font-size: 12px;
+  color: var(--grey-400);
+  margin-top: 2px;
+}
+
+.statYellow {
+  background: var(--yellow-300);
+  color: var(--ink);
+}
+
+.statYellow dt,
+.statYellow .note {
+  color: var(--ink);
+}
+
+.row3 {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.barChart {
+  height: 220px;
+  margin-top: 16px;
+}
+
+/* Funnel */
+.funnel {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.funnelRow {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.funnelName {
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.funnelName small {
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.funnelBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  border-radius: 8px;
+  padding: 0 12px;
+  min-width: 190px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.funnelBar b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.funnelBar span {
+  font-size: 12px;
+}
+
+/* Pipeline by stage */
+.stackBar {
+  display: flex;
+  gap: 2px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 20px;
+  background: var(--panel);
+}
+
+.stackSegment {
+  min-width: 4px;
+}
+
+.legend {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legendRow {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.legendName {
+  font-weight: 500;
+}
+
+.legendValue {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+.legendExpected {
+  grid-column: 2 / 4;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  font-size: 12px;
+  margin-top: -6px;
+  text-align: right;
+}
+
+.stackTotal {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+/* Follow-ups, in the yellow panel */
+.followUps {
+  background: var(--yellow-300);
+}
+
+.followUps .panel-subtitle,
+.followUpsSubtitle {
+  color: var(--ink);
+}
+
+.group {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  margin: 18px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.groupCount {
+  background: var(--ink);
+  color: var(--yellow-300);
+  border-radius: 6px;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.list > li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  align-items: flex-start;
+}
+
+.list > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.followUps .list > li + li {
+  border-top-color: rgba(10, 10, 10, 0.18);
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ink);
+  flex: none;
+  cursor: pointer;
+}
+
+.itemBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemWhat {
+  font-weight: 500;
+}
+
+.itemRecord {
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.followUps .itemRecord {
+  color: var(--ink);
+}
+
+.due {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  white-space: nowrap;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dueOverdue {
+  background: var(--ink);
+  color: var(--yellow-300);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.dueToday {
+  font-weight: 700;
+}
+
+.emptyLine {
+  padding: 8px 0;
+}
+
+/* Recent activity */
+.activityIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--grey-100);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.stageIcon {
+  background: var(--yellow-300);
+}
+
+.at {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.recordLink {
+  color: var(--ink-muted);
+}
+
+.tooltip {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  box-shadow: var(--shadow-lift);
+}
+
+.tooltip b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--yellow-300);
+}
